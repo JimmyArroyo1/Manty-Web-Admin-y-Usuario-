@@ -1,0 +1,47 @@
+<html>
+    <head>
+        <title>Ajax / query</title>
+        <style>
+            #mensaje{
+                color: red;
+            }
+        </style>
+        <script src="js/jquery-3.3.1.min.js"></script>
+            <script>
+                function Enviarajax(){
+                var valor = $('#valor').val();
+                if (valor && valor > 0){
+                    //$('#mensaje').html('Campos llenos');
+                    //setTimeout ("$('#mensaje').html('');", 5000);
+                    $.ajax({//conjunto de parametros
+                        url :'respuesta.php',
+                        type:'post',
+                        dataType:'text',
+                        data:'valor='+valor,//variables que voy a mandar
+                        success:function html(res){
+                            //$('#mensaje').html(res);
+                            if (res == 1){
+                                $('#mensaje').html('Encendido');
+                                } else{
+                                $('#mensaje').html('Apagado');
+                                }
+                        },error:function(){
+                            alert('Error...archivo no encontrado....');
+                        }
+                    });
+                } else{
+                    $('#mensaje').html('Faltan campos por llenar');
+                    setTimeout("$('#mensaje').html('');", 5000);
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <input type="text" name="valor" id="valor" placeholder="Escribe un numero">
+        <br>
+        <a href="javascript:void(0);" onclick="Enviarajax();">
+            Enviar con ajax.
+        </a>
+        <div id="mensaje"></div>
+    </body>
+</html>
